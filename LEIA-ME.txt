@@ -1,7 +1,24 @@
 SITE DA HJ AGRÍCOLA (vitrine + WhatsApp)
 
-COMO VER
-  Abra o arquivo index.html no navegador (duplo clique).
+COMO A LOJA CADASTRA PRODUTOS (site publicado no Netlify)
+  1. Abra o endereço do site com /admin.html no final.
+  2. Entre com e-mail e senha. No primeiro acesso, clique no link do
+     convite que chega por e-mail e crie a senha.
+  3. "+ Novo produto": nome, categoria, resumo, características
+     (uma por linha) e foto. "Salvar produto".
+  4. Para mudar, toque em "Editar". Para apagar, toque em "Excluir" e
+     depois em "Confirmar exclusão". Não dá para desfazer.
+  O site mostra a mudança em cerca de 1 minuto.
+
+DAR ACESSO A ALGUÉM (no painel do Netlify)
+  - Identity: deixe o cadastro como "Invite only" (só por convite).
+  - Convide o e-mail da pessoa.
+  - No usuário convidado, adicione o papel (role): admin
+    Sem o papel "admin" a pessoa não consegue alterar nada.
+
+COMO VER NO COMPUTADOR
+  Abra o arquivo index.html no navegador (duplo clique). Assim aparece a
+  lista do arquivo js/produtos.js, e o painel não funciona.
 
 TROCAR NOME DA LOJA E NÚMERO DO WHATSAPP
   Abra js/config.js num editor de texto (Bloco de Notas serve).
@@ -13,12 +30,11 @@ TROCAR NOME DA LOJA E NÚMERO DO WHATSAPP
   - instagram                      -> link do perfil no rodapé
   - marcas                         -> marcas mostradas na página inicial
 
-TROCAR OS PRODUTOS
-  Abra js/produtos.js. Os itens vieram das publicações do Instagram.
-  Copie um bloco { ... } e troque nome, categoria, resumo, ficha.
-  - foto: coloque a foto na pasta "fotos" e escreva "fotos/nome-da-foto.jpg"
-  - destaque: true faz o produto aparecer na página inicial (até 6)
-  - categoria: tem que ser um dos ids da lista CATEGORIAS no topo do arquivo
+CATEGORIAS E LISTA INICIAL
+  js/produtos.js tem as categorias (CATEGORIAS) e a lista inicial de
+  produtos. Depois do primeiro salvamento no painel, os produtos passam a
+  vir do painel e mudanças na lista PRODUTOS do arquivo não aparecem mais
+  no site publicado.
 
 FOTO GRANDE DA PÁGINA INICIAL
   Salve a foto da loja como fotos/loja.jpg.
@@ -28,3 +44,7 @@ LOGO
 
 CORES
   No começo de css/style.css (verde, verde-escuro etc.).
+
+PLANO GRÁTIS DO NETLIFY
+  Há um limite mensal de créditos. Se acabar, o site fica pausado até o
+  mês seguinte. Acompanhe no painel do Netlify.

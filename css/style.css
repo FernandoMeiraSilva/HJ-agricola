@@ -216,6 +216,33 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
 .whats-flutuante:hover { transform: scale(1.08); background: var(--whats-escuro); }
 .whats-flutuante svg { width: 34px; height: 34px; }
 
+/* ---------- painel da loja ---------- */
+[hidden] { display: none !important; }
+.painel { max-width: 760px; min-height: 70vh; }
+.painel h1 { color: var(--verde-escuro); }
+.aviso { padding: 12px 16px; border-radius: var(--raio); background: var(--fundo-cinza); }
+.aviso.ok { background: var(--verde-claro); color: var(--verde-escuro); font-weight: 600; }
+.aviso.erro { background: #fdecea; color: #8a1c13; font-weight: 600; }
+.formulario { display: flex; flex-direction: column; gap: 16px; max-width: 520px; margin: 0 auto; }
+.formulario label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.formulario input:not([type="checkbox"]), .formulario select, .formulario textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-weight: 400;
+  background: #fff; color: var(--texto); border: 2px solid var(--borda); border-radius: var(--raio);
+}
+.formulario .marcar { flex-direction: row; align-items: center; gap: 10px; }
+.marcar input { width: 22px; height: 22px; flex: 0 0 auto; }
+.botao:disabled, .filtro:disabled, .botao-texto:disabled { opacity: .6; cursor: wait; }
+.botao-texto { min-height: 42px; background: none; border: 0; color: var(--verde); font: inherit; font-weight: 700; cursor: pointer; }
+.previa { width: 100%; max-width: 320px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--borda); }
+.itens { list-style: none; padding: 0; margin: 20px 0 0; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.item-foto { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; flex: 0 0 auto; }
+.item-sem-foto { display: grid; place-items: center; background: var(--fundo-cinza); font-size: .65rem; color: var(--texto-suave); }
+.item-texto { display: flex; flex-direction: column; flex: 1 1 200px; }
+.item-texto small { color: var(--texto-suave); }
+.filtro.perigo { color: #8a1c13; }
+.filtro.perigo.ativo { background: #8a1c13; border-color: #8a1c13; color: #fff; }
+
 /* ---------- celular ---------- */
 @media (max-width: 860px) {
   .menu-botao { display: flex; }
