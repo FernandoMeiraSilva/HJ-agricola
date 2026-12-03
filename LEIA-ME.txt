@@ -1,0 +1,30 @@
+SITE DA HJ AGRÍCOLA (vitrine + WhatsApp)
+
+COMO VER
+  Abra o arquivo index.html no navegador (duplo clique).
+
+TROCAR NOME DA LOJA E NÚMERO DO WHATSAPP
+  Abra js/config.js num editor de texto (Bloco de Notas serve).
+  - nome                           -> nome da loja
+  - whatsapp                       -> 55 + DDD + número, só números
+                                      ex.: (34) 99999-1234 vira "5534999991234"
+  - destaque / subdestaque         -> frases da página inicial
+  - endereco / envio / horario     -> aparecem no rodapé (deixe "" para esconder)
+  - instagram                      -> link do perfil no rodapé
+  - marcas                         -> marcas mostradas na página inicial
+
+TROCAR OS PRODUTOS
+  Abra js/produtos.js. Os itens vieram das publicações do Instagram.
+  Copie um bloco { ... } e troque nome, categoria, resumo, ficha.
+  - foto: coloque a foto na pasta "fotos" e escreva "fotos/nome-da-foto.jpg"
+  - destaque: true faz o produto aparecer na página inicial (até 6)
+  - categoria: tem que ser um dos ids da lista CATEGORIAS no topo do arquivo
+
+FOTO GRANDE DA PÁGINA INICIAL
+  Salve a foto da loja como fotos/loja.jpg.
+
+LOGO
+  O site usa fotos/logo.png. Para trocar, salve a nova imagem com o mesmo nome.
+
+CORES
+  No começo de css/style.css (verde, verde-escuro etc.).
