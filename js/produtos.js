@@ -18,8 +18,7 @@ const CATEGORIAS = [
   { id: "plantadeiras",   nome: "Plantadeiras",        icone: "🌱" },
   { id: "colheitadeiras", nome: "Colheitadeiras",      icone: "🌾" },
   { id: "pulverizadores", nome: "Pulverizadores",      icone: "💧" },
-  { id: "implementos",    nome: "Implementos",         icone: "⚙️" },
-  { id: "linha-amarela",  nome: "Linha amarela",       icone: "🏗️" }
+  { id: "implementos",    nome: "Implementos",         icone: "⚙️" }
 ];
 
 const PRODUTOS = [
@@ -128,15 +127,6 @@ const PRODUTOS = [
     categoria: "implementos",
     foto: "",
     resumo: "Fale com a gente sobre o que você precisa.",
-    ficha: [],
-    destaque: false
-  },
-  {
-    id: "vidros-linha-amarela",
-    nome: "Vidros para Linha Amarela",
-    categoria: "linha-amarela",
-    foto: "",
-    resumo: "Vidros de alta durabilidade para máquinas da linha amarela.",
     ficha: [],
     destaque: false
   }
