@@ -1,28 +1,24 @@
 SITE DA HJ AGRÍCOLA (vitrine + WhatsApp)
 
-COMO A LOJA CADASTRA PRODUTOS (site publicado no Netlify)
-  1. Abra o endereço do site com /admin.html no final.
-  2. Entre com e-mail e senha. No primeiro acesso, clique no link do
-     convite que chega por e-mail e crie a senha.
-  3. "+ Novo produto": nome, categoria, resumo, características
-     (uma por linha) e foto. "Salvar produto".
-  4. Para mudar, toque em "Editar". Para apagar, toque em "Excluir" e
-     depois em "Confirmar exclusão". Não dá para desfazer.
-  O site mostra a mudança em cerca de 1 minuto.
-
-DAR ACESSO A ALGUÉM (no painel do Netlify)
-  - Identity: deixe o cadastro como "Invite only" (só por convite).
-  - Convide o e-mail da pessoa.
-  - No usuário convidado, adicione o papel (role): admin
-    Sem o papel "admin" a pessoa não consegue alterar nada.
-
 COMO VER NO COMPUTADOR
-  Abra o arquivo index.html no navegador (duplo clique). Assim aparece a
-  lista do arquivo js/produtos.js, e o painel não funciona.
+  Abra o arquivo index.html no navegador (duplo clique).
+
+COMO A LOJA CADASTRA PRODUTOS (área oculta, invisível para clientes)
+  O botão "+ Cadastrar produto" NÃO aparece para quem entra para comprar.
+  Para liberar o acesso da loja (e fazer login com e-mail e senha):
+  - Atalho na tela: clique/toque 5 vezes seguidas na logo ou no texto do
+    rodapé ("© ...").
+  - Atalho no teclado: Ctrl + Shift + L (L de Loja; no Mac use a tecla Control).
+  - Link direto: abra qualquer página com ?admin=1 no final
+    (ex.: catalogo.html?admin=1).
+  Depois de entrar: "+ Cadastrar produto" (nome, categoria, foto, resumo e
+  características, uma por linha). Em cada produto aparecem "Editar" e
+  "Excluir". Excluir não tem volta.
+  As fotos são reduzidas automaticamente antes de enviar.
 
 TROCAR NOME DA LOJA E NÚMERO DO WHATSAPP
   Abra js/config.js num editor de texto (Bloco de Notas serve).
-  - nome                           -> nome da loja
+  - nome / nomeCurto               -> nome da loja (o curto aparece no celular)
   - whatsapp                       -> 55 + DDD + número, só números
                                       ex.: (34) 99999-1234 vira "5534999991234"
   - destaque / subdestaque         -> frases da página inicial
@@ -30,11 +26,11 @@ TROCAR NOME DA LOJA E NÚMERO DO WHATSAPP
   - instagram                      -> link do perfil no rodapé
   - marcas                         -> marcas mostradas na página inicial
 
-CATEGORIAS E LISTA INICIAL
-  js/produtos.js tem as categorias (CATEGORIAS) e a lista inicial de
-  produtos. Depois do primeiro salvamento no painel, os produtos passam a
-  vir do painel e mudanças na lista PRODUTOS do arquivo não aparecem mais
-  no site publicado.
+CATEGORIAS E LISTA DE EXEMPLO
+  js/produtos.js tem as categorias (CATEGORIAS) e a lista de exemplo.
+  Com o Supabase ativo, os produtos vêm do banco. A lista do arquivo só é
+  usada no botão "Importar exemplos" (aparece quando o banco está vazio).
+  Para criar uma categoria nova, ela precisa estar em CATEGORIAS.
 
 FOTO GRANDE DA PÁGINA INICIAL
   Salve a foto da loja como fotos/loja.jpg.
@@ -45,20 +41,15 @@ LOGO
 CORES
   No começo de css/style.css (verde, verde-escuro etc.).
 
-PLANO GRÁTIS DO NETLIFY
-  Há um limite mensal de créditos. Se acabar, o site fica pausado até o
-  mês seguinte. Acompanhe no painel do Netlify.
+PUBLICAÇÃO (NETLIFY)
+  O site é estático: o Netlify publica a pasta do projeto como está, sem
+  build. Os arquivos LEIA-ME.txt e supabase-setup.sql ficam só no
+  repositório; as regras do netlify.toml fazem o site publicado responder
+  "não encontrado" para eles.
+  Plano grátis: há um limite mensal de créditos. Se acabar, o site fica
+  pausado até o mês seguinte. Acompanhe no painel do Netlify.
 
-
-ÁREA OCULTA PARA CADASTRAR PRODUTOS (invisível para clientes)
-  O botão "+ Cadastrar produto" NÃO aparece para quem entra para comprar.
-  Para liberar o acesso da loja (e fazer login):
-  - Atalho na tela: clique/toque 5 vezes seguidas no texto do rodapé ("© ...") ou na logo.
-  - Atalho no teclado: Ctrl + Shift + L (L de Loja — no Mac use a tecla Control).
-  - Link direto: abra qualquer página com ?admin=1 no final
-    (ex.: catalogo.html?admin=1).
-
-ATIVAR SALVAMENTO AUTOMÁTICO NA NUVEM (SUPABASE — GRATUITO)
+SALVAMENTO NA NUVEM (SUPABASE — GRATUITO)
   Enquanto SUPABASE_CONFIG em js/config.js estiver vazio, o cadastro funciona
   em "Modo teste local" (senha padrão "1234", salvo só no seu navegador).
 
@@ -74,3 +65,4 @@ ATIVAR SALVAMENTO AUTOMÁTICO NA NUVEM (SUPABASE — GRATUITO)
   5. Pronto! Ao logar no site, o funcionário pode cadastrar, editar e excluir
      produtos (inclusive enviando fotos direto do celular ou computador) e
      todos os clientes já veem na hora.
+  Nunca coloque senhas dentro do projeto: o repositório no GitHub é público.

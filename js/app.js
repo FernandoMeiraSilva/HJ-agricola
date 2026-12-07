@@ -33,9 +33,9 @@ function htmlFoto(p, classe) {
     return '<img class="' + classe + '" src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '" loading="lazy">';
   }
   const cat = CATEGORIAS.find(c => c.id === p.categoria);
-  return '<div class="' + classe + ' foto-exemplo" role="img" aria-label="Foto de exemplo">' +
+  return '<div class="' + classe + ' foto-exemplo" role="img" aria-label="Foto em breve">' +
     '<span class="foto-icone">' + (cat ? cat.icone : "📦") + '</span>' +
-    '<span class="foto-aviso">Foto de exemplo<br>troque aqui</span></div>';
+    '<span class="foto-aviso">Foto em breve</span></div>';
 }
 
 function htmlCard(p) {
@@ -63,12 +63,24 @@ function htmlCard(p) {
 /* ---------- partes comuns ---------- */
 function montarComum() {
   document.querySelectorAll("[data-loja-nome]").forEach(el => el.textContent = LOJA.nome);
+  // No topo, o nome completo some no celular e fica só o nome curto (ver .nome-resto no CSS).
+  const topo = document.querySelector(".logo-texto strong");
+  if (topo && LOJA.nomeCurto && LOJA.nome.startsWith(LOJA.nomeCurto)) {
+    topo.innerHTML = escapar(LOJA.nomeCurto) +
+      '<span class="nome-resto">' + escapar(LOJA.nome.slice(LOJA.nomeCurto.length)) + '</span>';
+  }
   document.querySelectorAll("[data-loja-slogan]").forEach(el => el.textContent = LOJA.slogan);
   document.querySelectorAll("[data-ano]").forEach(el => el.textContent = new Date().getFullYear());
 
   const info = document.querySelector("[data-loja-info]");
   if (info) {
-    info.innerHTML = [LOJA.cidade, LOJA.horario].filter(Boolean).map(escapar).join(" · ");
+    const mapa = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(LOJA.endereco || "");
+    const externo = (url, texto) => '<a target="_blank" rel="noopener" href="' + escapar(url) + '">' + texto + '</a>';
+    info.innerHTML = [LOJA.endereco, LOJA.envio, LOJA.horario].filter(Boolean).map(escapar).join("<br>") +
+      '<span class="rodape-links">' +
+        (LOJA.endereco ? externo(mapa, "Ver no mapa") : "") +
+        (LOJA.instagram ? externo(LOJA.instagram, "Instagram") : "") +
+      '</span>';
   }
 
   document.querySelectorAll("[data-whats-geral]").forEach(a => {
@@ -127,6 +139,9 @@ function iniciarInicio() {
       '<span class="categoria-icone">' + c.icone + '</span>' +
       '<span>' + escapar(c.nome) + '</span></a>'
   ).join("");
+
+  document.getElementById("lista-marcas").innerHTML =
+    LOJA.marcas.map(m => '<li>' + escapar(m) + '</li>').join("");
 }
 
 function renderizarInicio() {
@@ -223,7 +238,7 @@ function renderizarProduto() {
     : "";
 
   area.innerHTML =
-    '<nav class="trilha"><a href="index.html">Início</a> › <a href="catalogo.html?cat=' + p.categoria + '">' +
+    '<nav class="trilha"><a href="index.html">Início</a> › <a href="catalogo.html?cat=' + escapar(encodeURIComponent(p.categoria)) + '">' +
       escapar(nomeCategoria(p.categoria)) + '</a> › <span>' + escapar(p.nome) + '</span></nav>' +
     '<div class="produto-grade">' +
       htmlFoto(p, "produto-foto") +

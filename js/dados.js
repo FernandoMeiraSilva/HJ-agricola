@@ -64,7 +64,8 @@ const Dados = (() => {
     return {
       id: String(p.id || "").trim(),
       nome: String(p.nome || "").trim(),
-      categoria: String(p.categoria || (CATEGORIAS[0] ? CATEGORIAS[0].id : "")).trim(),
+      // Só aceita categorias conhecidas: o valor vem do banco e é usado em links.
+      categoria: CATEGORIAS.some(c => c.id === p.categoria) ? p.categoria : "",
       foto: fotoSegura(p.foto || ""),
       resumo: String(p.resumo || "").trim(),
       ficha: Array.isArray(p.ficha) ? p.ficha.map(x => String(x).trim()).filter(Boolean) : [],
@@ -121,44 +122,45 @@ const Dados = (() => {
     }
   }
 
-  function comprimirImagemParaDataUrl(arquivo, maxLado = 800, qualidade = 0.78) {
+  /* Reduz a foto no próprio aparelho (lado maior até maxLado, JPEG).
+     Respeita a rotação do celular e põe fundo branco em PNG com transparência. */
+  async function comprimirImagem(arquivo, maxLado = 1200, qualidade = 0.82) {
+    let imagem;
+    try {
+      imagem = await createImageBitmap(arquivo, { imageOrientation: "from-image" });
+    } catch (e) {
+      throw new Error("Não consegui abrir essa foto. Use uma imagem JPG ou PNG.");
+    }
+    const escala = Math.min(1, maxLado / Math.max(imagem.width, imagem.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(imagem.width * escala);
+    canvas.height = Math.round(imagem.height * escala);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+    imagem.close();
+    const blob = await new Promise(ok => canvas.toBlob(ok, "image/jpeg", qualidade));
+    if (!blob) throw new Error("Não foi possível reduzir a foto.");
+    return blob;
+  }
+
+  function blobParaDataUrl(blob) {
     return new Promise((resolve, reject) => {
       const leitor = new FileReader();
       leitor.onerror = () => reject(new Error("Não foi possível ler a imagem selecionada."));
-      leitor.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error("Arquivo de imagem inválido."));
-        img.onload = () => {
-          let { width, height } = img;
-          if (width > maxLado || height > maxLado) {
-            if (width >= height) {
-              height = Math.round((height * maxLado) / width);
-              width = maxLado;
-            } else {
-              width = Math.round((width * maxLado) / height);
-              height = maxLado;
-            }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL("image/jpeg", qualidade));
-        };
-        img.src = leitor.result;
-      };
-      leitor.readAsDataURL(arquivo);
+      leitor.onload = () => resolve(leitor.result);
+      leitor.readAsDataURL(blob);
     });
   }
 
   async function enviarFotoNuvem(arquivo, slug) {
     const sb = obterCliente();
-    const ext = (arquivo.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-    const caminho = Date.now() + "-" + slug + "." + ext;
+    const foto = await comprimirImagem(arquivo);
+    const caminho = Date.now() + "-" + slug + ".jpg";
     const { error } = await sb.storage
       .from(BUCKET_FOTOS)
-      .upload(caminho, arquivo, { cacheControl: "3600", upsert: false });
+      .upload(caminho, foto, { cacheControl: "3600", upsert: false, contentType: "image/jpeg" });
     if (error) {
       throw new Error("Erro ao enviar foto: " + error.message);
     }
@@ -203,7 +205,7 @@ const Dados = (() => {
       if (sb) {
         urlFoto = await enviarFotoNuvem(arquivoFoto, idFinal);
       } else {
-        urlFoto = await comprimirImagemParaDataUrl(arquivoFoto);
+        urlFoto = await blobParaDataUrl(await comprimirImagem(arquivoFoto, 800, 0.78));
       }
     }
 
@@ -346,6 +348,7 @@ const Dados = (() => {
     aoMudarDados,
     aoMudarAuth,
     gerarSlug,
-    fotoSegura
+    fotoSegura,
+    comprimirImagem
   };
 })();
