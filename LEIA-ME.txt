@@ -48,3 +48,29 @@ CORES
 PLANO GRÁTIS DO NETLIFY
   Há um limite mensal de créditos. Se acabar, o site fica pausado até o
   mês seguinte. Acompanhe no painel do Netlify.
+
+
+ÁREA OCULTA PARA CADASTRAR PRODUTOS (invisível para clientes)
+  O botão "+ Cadastrar produto" NÃO aparece para quem entra para comprar.
+  Para liberar o acesso da loja (e fazer login):
+  - Atalho na tela: clique/toque 5 vezes seguidas no texto do rodapé ("© ...") ou na logo.
+  - Atalho no teclado: Ctrl + Shift + L (L de Loja — no Mac use a tecla Control).
+  - Link direto: abra qualquer página com ?admin=1 no final
+    (ex.: catalogo.html?admin=1).
+
+ATIVAR SALVAMENTO AUTOMÁTICO NA NUVEM (SUPABASE — GRATUITO)
+  Enquanto SUPABASE_CONFIG em js/config.js estiver vazio, o cadastro funciona
+  em "Modo teste local" (senha padrão "1234", salvo só no seu navegador).
+
+  Para que cada produto cadastrado apareça na hora para TODOS os clientes:
+  1. Crie uma conta gratuita em https://supabase.com e clique em "New project".
+  2. No menu lateral, vá em "SQL Editor" -> "New query", cole todo o conteúdo
+     do arquivo supabase-setup.sql e clique em "Run".
+  3. Vá em "Authentication" -> "Users" -> "Add user" -> "Create new user"
+     e cadastre o e-mail e a senha do funcionário que vai usar o site.
+  4. Vá em "Project Settings" -> "API" e copie:
+     - Project URL       -> cole em SUPABASE_CONFIG.url em js/config.js
+     - anon public key   -> cole em SUPABASE_CONFIG.anonKey em js/config.js
+  5. Pronto! Ao logar no site, o funcionário pode cadastrar, editar e excluir
+     produtos (inclusive enviando fotos direto do celular ou computador) e
+     todos os clientes já veem na hora.

@@ -18,7 +18,8 @@ const LOJA = {
 
   // TROQUE AQUI: frase de destaque da página inicial
   destaque: "Máquina parada é prejuízo.",
-  subdestaque: "Peças e implementos agrícolas com atendimento rápido. Peça seu orçamento pelo WhatsApp.",
+  subdestaque:
+    "Peças e implementos agrícolas com atendimento rápido. Peça seu orçamento pelo WhatsApp.",
 
   // TROQUE AQUI: informações do rodapé (deixe "" para esconder)
   endereco: "Rua Francisco Fontes, 866, Maracanã, Anápolis-GO, CEP 75040-070",
@@ -27,8 +28,39 @@ const LOJA = {
   instagram: "https://www.instagram.com/hjagricola/",
 
   // TROQUE AQUI: marcas mostradas na página inicial
-  marcas: ["Tatu", "Momentum", "John Deere", "Jumil", "Vence Tudo", "Planti Center", "KF", "Stara", "Baldan", "CNH"],
+  marcas: [
+    "Tatu",
+    "Momentum",
+    "John Deere",
+    "Jumil",
+    "Vence Tudo",
+    "Planti Center",
+    "KF",
+    "Stara",
+    "Baldan",
+    "CNH",
+  ],
 
   // Mensagem do botão flutuante (sem produto)
-  mensagemGeral: "Olá! Vim pelo site e gostaria de um orçamento."
+  mensagemGeral: "Olá! Vim pelo site e gostaria de um orçamento.",
+};
+
+/* =========================================================
+   BANCO DE DADOS NA NUVEM (SUPABASE) — GRATUITO
+   Preencha url e anonKey abaixo para que os produtos
+   cadastrados apareçam na hora para todos os clientes.
+   Veja o passo a passo completo no arquivo LEIA-ME.txt.
+   ========================================================= */
+const SUPABASE_CONFIG = {
+  url: "https://xpxygiwkuzoxnntqywbo.supabase.co",
+  anonKey: "sb_publishable_NKi7BGqHhvFS3clZMp4f6w_1RhpVfQX",
+};
+
+/* =========================================================
+   MODO TESTE LOCAL (usado apenas enquanto o Supabase acima
+   estiver vazio). Quando o Supabase for preenchido, o login
+   passa a usar o e-mail e senha reais cadastrados lá.
+   ========================================================= */
+const ADMIN_LOCAL = {
+  senhaTeste: "1234",
 };
